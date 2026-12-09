@@ -7,14 +7,22 @@ The class catalog (12 sections), classes, subjects, sub-subjects and teacher-to-
 
 ## Status
 
-> Full detail: [`docs/PORT.md`](docs/PORT.md).
+> Full detail, decisions and evidence: [`docs/PORT.md`](docs/PORT.md).
 
-**The class catalogue is ported and verified. The stored half is not.**
+Two contracts, one plugin:
 
-| Half | State |
-|---|---|
-| The catalogue — 12 sections, 38 tracks, 147 classes, labels, promotion, grading system, grouping | **Done.** Pure declared data; no database |
-| `classes`, `class_access`, `subjects`, `subject_subsubjects` | Not started — those tables have **no DDL** in the legacy tree and wait on the schema reconstruction (`PORT-PLAN.md` §8) |
+| Contract | Half | State |
+|---|---|---|
+| `SchoolClassesContract` | The catalogue: 12 sections, 38 tracks, 147 classes, labels, promotion, grading system, grouping | **Done and verified.** Pure declared data; no database. Unchanged by this work. |
+| `SchoolCatalogueContract` | The stored catalogue: `classes`, `class_access` grants, `subjects`, `subject_subsubjects` | **Ported, tested on a migrated SQLite database.** Reads only. Not yet served through a request. |
+
+The stored half's four tables are reconstructed from legacy queries, because the
+legacy tree has no DDL for them. They are in `database/tenant-template/` only:
+per-school, created by `tenant:migrate`. `database/migrations/` is empty.
+
+Which source decides "may this teacher touch this class" is `class_access`. The
+reasoning, and the disagreement with `classes.teacher_id` it resolves, is in
+`docs/PORT.md` §2.
 
 ### How the catalogue was verified
 
@@ -27,7 +35,8 @@ side by side and compared.
 ```bash
 php tools/diff-against-legacy.php   # needs the legacy tree; prints IDENTICAL or the mismatches
 php tools/regenerate-fixture.php    # re-records tests/fixtures/legacy-class-catalog.json
-vendor/bin/phpunit                  # 170 tests, 647 assertions — runs WITHOUT the legacy tree
+vendor/bin/phpunit --testsuite unit         # 202 tests; runs WITHOUT the kernel or the legacy tree
+vendor/bin/phpunit --testsuite integration  # 143 tests; needs the kernel autoloader beside the workspace
 ```
 
 `tests/fixtures/legacy-class-catalog.json` is a **golden file** recorded from the
@@ -63,8 +72,8 @@ mechanism is no longer a string match on a label.
 
 | | |
 |---|---|
-| Legacy source | `class_catalog.php (513 lines), classes, class_access, subjects, subject_subsubjects, manage_subject.php, assign_teacher.php` |
-| Legacy tables | `classes, class_access, subjects, subject_subsubjects, class_catalog` |
+| Legacy source | `public/class_catalog.php` (513 lines), `register_class.php`, `save_access.php`, `assign_teacher.php`, `admin_dash/ajax/save_global_subject.php` and the teacher readers |
+| Legacy tables | `classes`, `class_access`, `subjects`, `subject_subsubjects`. `class_catalog` is a PHP file, not a table. |
 
 The port plan, the reconstructed domain model and the per-plugin recipe live in
 the **ElimuSystem** repository: `PORT-PLAN.md` and `PLUGIN-PLAN.md`.
@@ -85,7 +94,12 @@ domain fails the boot.
 ```
 
 ```php
+// pure catalogue
 $svc = $container->make(\Plugins\SchoolClasses\API\Contracts\SchoolClassesContract::class);
+
+// stored catalogue: every teacher-scoped method answers "no" without a class grant
+$cat = $container->make(\Plugins\SchoolClasses\API\Contracts\SchoolCatalogueContract::class);
+$cat->mayTeachClass($teacherId, '3ème année primaire');
 ```
 
 ## Installing

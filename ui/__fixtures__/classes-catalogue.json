@@ -1,0 +1,146 @@
+{
+    "component": "Classes/Catalogue",
+    "url": "/classes?class=1%C3%A8re%20ann%C3%A9e%20primaire",
+    "version": "test",
+    "props": {
+        "page": {
+            "catalogue": {
+                "total": 147,
+                "registered": 4
+            },
+            "groups": [
+                {
+                    "label": "Maternelle",
+                    "rows": [
+                        {
+                            "id": 1,
+                            "classLevel": "Maternelle MS",
+                            "storedAs": null,
+                            "section": null,
+                            "teacherIds": [
+                                "T-104"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "label": "École Primaire",
+                    "rows": [
+                        {
+                            "id": 2,
+                            "classLevel": "1ère année primaire",
+                            "storedAs": null,
+                            "section": "A",
+                            "teacherIds": [
+                                "T-101"
+                            ]
+                        },
+                        {
+                            "id": 3,
+                            "classLevel": "1ère année primaire",
+                            "storedAs": null,
+                            "section": "B",
+                            "teacherIds": [
+                                "T-102",
+                                "T-103"
+                            ]
+                        },
+                        {
+                            "id": 4,
+                            "classLevel": "3ème année primaire",
+                            "storedAs": "3eme année primaire",
+                            "section": "A",
+                            "teacherIds": [
+                                "T-105"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "label": "SC (Sciences - Math-Physique / Bio-Chimie)",
+                    "rows": [
+                        {
+                            "id": 5,
+                            "classLevel": "1ère année SC",
+                            "storedAs": null,
+                            "section": "A",
+                            "teacherIds": [
+                                "T-201"
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "nonCanonical": [
+                {
+                    "table": "classes",
+                    "value": "3eme année primaire",
+                    "canonical": "3ème année primaire"
+                },
+                {
+                    "table": "class_access",
+                    "value": "1eme année primaire",
+                    "canonical": null
+                },
+                {
+                    "table": "class_access",
+                    "value": "1ere année primaire",
+                    "canonical": "1ère année primaire"
+                },
+                {
+                    "table": "subjects",
+                    "value": "3eme année primaire",
+                    "canonical": "3ème année primaire"
+                }
+            ],
+            "selected": {
+                "requested": "1ère année primaire",
+                "classLevel": "1ère année primaire",
+                "subjects": [
+                    {
+                        "subjectId": 1,
+                        "title": "Mathématiques",
+                        "subtitle": "Groupe A",
+                        "subSubjects": [
+                            {
+                                "id": 11,
+                                "name": "Calcul",
+                                "teacherIds": [
+                                    "T-101"
+                                ]
+                            },
+                            {
+                                "id": 12,
+                                "name": "Géométrie",
+                                "teacherIds": [
+                                    "T-102"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "subjectId": 2,
+                        "title": "Français",
+                        "subtitle": null,
+                        "subSubjects": [
+                            {
+                                "id": 21,
+                                "name": "Lecture",
+                                "teacherIds": [
+                                    "T-101"
+                                ]
+                            },
+                            {
+                                "id": 22,
+                                "name": "Dictée",
+                                "teacherIds": [
+                                    "797803"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    }
+}

@@ -5,10 +5,16 @@ declare(strict_types=1);
 /**
  * Test bootstrap.
  *
- * This plugin has no vendor/ of its own yet, so the PSR-4 map is registered by
- * hand here. Once `composer install` has run in the plugin, vendor/autoload.php
- * supersedes this and phpunit.xml can point at it instead.
+ * The KERNEL autoloader is required only by the integration suite
+ * (`MigratedSqlite`, `ModuleContainer`, `TransactionManager`). It is absent in a
+ * checkout with no kernel beside it, and then the unit suite still runs, which
+ * is why the two are kept apart.
  */
+$kernel = '/Users/user/Documents/HKMCODE/PHP/vendor/autoload.php';
+if (is_file($kernel)) {
+    require $kernel;
+}
+
 spl_autoload_register(static function (string $class): void {
     foreach ([
         'Plugins\\SchoolClasses\\Tests\\' => __DIR__ . '/',

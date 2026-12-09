@@ -9,12 +9,39 @@
         "school.directory"
     ],
     "exposes": [
-        "Plugins\\SchoolClasses\\API\\Contracts\\SchoolClassesContract"
+        "Plugins\\SchoolClasses\\API\\Contracts\\SchoolClassesContract",
+        "Plugins\\SchoolClasses\\API\\Contracts\\SchoolCatalogueContract"
     ],
     "routes": [],
+    "groups": [
+        {
+            "//": "The two read-only admin pages. Pageflow pages only: no JSON API, because nothing on them writes. `requires` sits on the group so only these routes pull Pageflow into the dependency graph.",
+            "prefix": "/classes",
+            "filters": [
+                "auth"
+            ],
+            "requires": [
+                "http.pageflow"
+            ],
+            "routes": [
+                {
+                    "method": "GET",
+                    "path": "",
+                    "handler": "Plugins\\SchoolClasses\\Infrastructure\\Http\\Controllers\\ClassesFlowController@catalogue",
+                    "name": "classes.page.catalogue"
+                },
+                {
+                    "method": "GET",
+                    "path": "/grants",
+                    "handler": "Plugins\\SchoolClasses\\Infrastructure\\Http\\Controllers\\ClassesFlowController@grants",
+                    "name": "classes.page.grants"
+                }
+            ]
+        }
+    ],
     "emits": [],
     "listens": [],
     "files": [],
-    "documentation": "The class catalog (12 sections), classes, subjects, sub-subjects and teacher-to-class grants.",
+    "documentation": "The class catalogue (12 sections, pure) and, stored: the classes, teacher-to-class grants (class_access), subject groups and sub-subjects.",
     "config": []
 }

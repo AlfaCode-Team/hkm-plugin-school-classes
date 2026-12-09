@@ -1,0 +1,70 @@
+{
+    "component": "Classes/Grants",
+    "url": "/classes/grants",
+    "version": "test",
+    "props": {
+        "page": {
+            "classes": [
+                {
+                    "classLevel": "Maternelle MS",
+                    "track": "Maternelle",
+                    "registered": true,
+                    "teacherIds": [
+                        "T-104"
+                    ]
+                },
+                {
+                    "classLevel": "1ère année primaire",
+                    "track": "École Primaire",
+                    "registered": true,
+                    "teacherIds": [
+                        "797803",
+                        "T-101"
+                    ]
+                },
+                {
+                    "classLevel": "3ème année primaire",
+                    "track": "École Primaire",
+                    "registered": true,
+                    "teacherIds": [
+                        "T-105"
+                    ]
+                },
+                {
+                    "classLevel": "1ère année SC",
+                    "track": "SC (Sciences - Math-Physique / Bio-Chimie)",
+                    "registered": true,
+                    "teacherIds": [
+                        "T-201"
+                    ]
+                },
+                {
+                    "classLevel": "2ème année SC",
+                    "track": "SC (Sciences - Math-Physique / Bio-Chimie)",
+                    "registered": false,
+                    "teacherIds": [
+                        "T-202"
+                    ]
+                }
+            ],
+            "legacy": [
+                {
+                    "teacherId": "T-103",
+                    "stored": "1eme année primaire",
+                    "canonical": null
+                },
+                {
+                    "teacherId": "T-106",
+                    "stored": "1ere année primaire",
+                    "canonical": "1ère année primaire"
+                }
+            ],
+            "totals": {
+                "classes": 5,
+                "grants": 6,
+                "teachers": 6,
+                "legacyGrants": 2
+            }
+        }
+    }
+}
